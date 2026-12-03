@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Tense Quest</title>
+<style>
+  :root {
+    --ink:#20243a; --muted:#68708a; --paper:#fffdf8; --lav:#eeeaff;
+    --purple:#7057d9; --pink:#ff8fb1; --mint:#bcebdc; --yellow:#ffe39a;
+    --line:#e8e5f2; --good:#16845b; --bad:#c34e61;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(135deg,#f2efff,#fff5f5 55%,#f1fff9);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+  header{padding:34px 20px 24px;text-align:center}
+  .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-weight:800}
+  h1{font-size:clamp(2rem,5vw,3.4rem);margin:8px 0 6px;line-height:1.05}
+  header p{color:var(--muted);margin:0 auto;max-width:650px}
+  main{width:min(1000px,calc(100% - 32px));margin:0 auto 50px}
+  nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 22px}
+  button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:11px 17px;font-weight:750;transition:.18s}
+  button:hover{transform:translateY(-2px);filter:brightness(.98)}
+  button:focus-visible{outline:3px solid #24243a;outline-offset:3px}
+  .tab{background:#fff;color:var(--muted);border:1px solid var(--line)}
+  .tab.active{background:var(--purple);color:white;border-color:var(--purple)}
+  .panel{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 40px #554b8710}
+  .hidden{display:none!important}
+  h2{margin:0 0 8px;font-size:1.55rem}
+  h3{margin:18px 0 7px}
+  .lead{color:var(--muted);margin-top:0}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+  .tense{padding:18px;border-radius:18px}
+  .will{background:#f0edff;border:1px solid #ddd5ff}
+  .going{background:#eafff7;border:1px solid #c9f1e4}
+  .tense h3{margin:0 0 8px}
+  .formula{font-weight:800;background:#ffffffb8;padding:9px 12px;border-radius:10px;display:inline-block;margin:5px 0}
+  ul{padding-left:21px;line-height:1.65}
+  .example{background:#fff;border-left:4px solid var(--pink);padding:10px 13px;border-radius:0 10px 10px 0;margin:8px 0}
+  .tip{background:#fff8df;border:1px solid #f4e5ad;border-radius:14px;padding:14px;margin-top:16px}
+  .game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+  .pill{background:var(--lav);color:var(--purple);font-weight:800;padding:7px 12px;border-radius:99px;font-size:.9rem}
+  .progress{height:9px;background:#eeeaf6;border-radius:20px;overflow:hidden;margin:12px 0 22px}
+  .bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .25s}
+  .question{font-size:clamp(1.2rem,3vw,1.65rem);font-weight:800;line-height:1.35;margin:18px 0}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .answer{background:#fff;border:2px solid var(--line);text-align:left;padding:15px;border-radius:15px}
+  .answer:hover{border-color:var(--purple)}
+  .answer.correct{border-color:var(--good);background:#edfff6}
+  .answer.wrong{border-color:var(--bad);background:#fff0f2}
+  .feedback{min-height:54px;margin:16px 0 4px;padding:12px 14px;border-radius:12px;background:#f7f6fb;color:var(--muted)}
+  .feedback.good{background:#edfff6;color:#126b4b}
+  .feedback.bad{background:#fff0f2;color:#a63e51}
+  .primary{background:var(--purple);color:white}
+  .secondary{background:#f1eff8;color:var(--ink)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .result{text-align:center;padding:25px 8px}
+  .score{font-size:3.5rem;font-weight:900;color:var(--purple);margin:8px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 25px}
+  @media(max-width:650px){.compare{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.panel{border-radius:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">English grammar • Learn by playing</div>
+  <h1>🚀 Future Tense Quest</h1>
+  <p>Discover the difference between <strong>WILL</strong> and <strong>BE GOING TO</strong>, then test your knowledge!</p>
+</header>
+<main>
+  <nav aria-label="Main menu">
+    <button class="tab active" data-page="manual">📘 User Manual</button>
+    <button class="tab" data-page="lesson">🧠 Quick Lesson</button>
+    <button class="tab" data-page="game">🎮 Play the Game</button>
+  </nav>
+
+  <section id="manual" class="panel">
+    <h2>📘 How to Play</h2>
+    <p class="lead">Welcome to Future Tense Quest! Follow these simple steps.</p>
+    <ol>
+      <li>Read the <strong>Quick Lesson</strong> to review the grammar rules.</li>
+      <li>Open <strong>Play the Game</strong>.</li>
+      <li>Read each sentence carefully and choose <strong>WILL</strong> or <strong>BE GOING TO</strong>.</li>
+      <li>Click an answer to see instant feedback and an explanation.</li>
+      <li>Click <strong>Next Question</strong> to continue. There are 10 questions.</li>
+      <li>At the end, check your score and click <strong>Play Again</strong> if you want another try.</li>
+    </ol>
+    <div class="tip"><strong>🎯 Your mission:</strong> Get as many answers right as possible. Pay attention to whether the decision is spontaneous or planned, and whether there is evidence of something about to happen.</div>
+  </section>
+
+  <section id="lesson" class="panel hidden">
+    <h2>🧠 Quick Lesson: Will vs. Be Going To</h2>
+    <p class="lead">Both forms talk about the future, but we use them in different situations.</p>
+    <div class="compare">
+      <article class="tense will">
+        <h3>💜 WILL</h3>
+        <p><strong>Use it for:</strong></p>
+        <ul>
+          <li>Decisions made at the moment of speaking.</li>
+          <li>Promises and offers.</li>
+          <li>Predictions based on opinions or beliefs.</li>
+        </ul>
+        <div class="formula">Subject + will + base verb</div>
+        <div class="example">“The phone is ringing. I <strong>will answer</strong> it.”</div>
+        <div class="example">“I think it <strong>will rain</strong> tomorrow.”</div>
+        <div class="example">“I <strong>will help</strong> you, I promise.”</div>
+      </article>
+      <article class="tense going">
+        <h3>💚 BE GOING TO</h3>
+        <p><strong>Use it for:</strong></p>
+        <ul>
+          <li>Plans and intentions decided before speaking.</li>
+          <li>Predictions based on present evidence.</li>
+        </ul>
+        <div class="formula">Subject + am/is/are + going to + base verb</div>
+        <div class="example">“We <strong>are going to travel</strong> next month.”</div>
+        <div class="example">“Look at those clouds! It <strong>is going to rain</strong>.”</div>
+      </article>
+    </div>
+    <h3>Compare the meaning</h3>
+    <div class="example"><strong>WILL:</strong> “I’m thirsty. I’ll get some water.” — I decided right now.</div>
+    <div class="example"><strong>BE GOING TO:</strong> “I’m going to study tonight.” — This is my plan.</div>
+    <div class="tip"><strong>Remember:</strong> WILL = spontaneous decision, promise, offer, or opinion. BE GOING TO = prior plan or prediction with present evidence.</div>
+    <h3>Negative and question forms</h3>
+    <ul>
+      <li><strong>WILL:</strong> She will not (won’t) come. / Will she come?</li>
+      <li><strong>BE GOING TO:</strong> She is not (isn’t) going to come. / Is she going to come?</li>
+    </ul>
+  </section>
+
+  <section id="game" class="panel hidden">
+    <div id="game-area">
+      <div class="game-top">
+        <span class="pill" id="question-count">Question 1 / 10</span>
+        <span class="pill">⭐ Score: <span id="score">0</span></span>
+      </div>
+      <div class="progress"><div class="bar" id="progress"></div></div>
+      <p class="lead" id="prompt">Choose the best option to complete the sentence.</p>
+      <div class="question" id="question"></div>
+      <div class="answers" id="answers">
+        <button class="answer" data-answer="will">WILL</button>
+        <button class="answer" data-answer="going">BE GOING TO</button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite">Choose an answer to see why it is correct.</div>
+      <div class="actions">
+        <button class="primary" id="next" disabled>Next Question →</button>
+        <button class="secondary" id="restart">Restart</button>
+      </div>
+    </div>
+    <div id="result" class="result hidden">
+      <h2>🏁 Quest completed!</h2>
+      <div class="score" id="final-score">0/10</div>
+      <p id="result-message"></p>
+      <button class="primary" id="play-again">Play Again ↻</button>
+    </div>
+  </section>
+</main>
+<footer>Future Tense Quest • Keep learning, keep improving!</footer>
+<script>
+const questions = [
+  {text:"The phone is ringing! I _____ answer it.",answer:"will",why:"This is a decision made at the moment of speaking."},
+  {text:"We bought the tickets yesterday. We _____ travel to London next week.",answer:"going",why:"The trip is a plan made before speaking."},
+  {text:"Look at those dark clouds! It _____ rain.",answer:"going",why:"There is present evidence (dark clouds) for this prediction."},
+  {text:"I promise I _____ call you tonight.",answer:"will",why:"WILL is commonly used for promises."},
+  {text:"She has saved money because she _____ buy a new laptop.",answer:"going",why:"Buying the laptop is a prior intention or plan."},
+  {text:"I think our team _____ win the match.",answer:"will",why:"This is a prediction based on an opinion."},
+  {text:"These bags look heavy. I _____ help you.",answer:"will",why:"This is an offer made at the moment of speaking."},
+  {text:"They have decided: they _____ move to Canada in June.",answer:"going",why:"They have already made the decision; it is a plan."},
+  {text:"Watch out! You _____ fall!",answer:"going",why:"The situation gives present evidence that something is about to happen."},
+  {text:"Maybe I _____ order a pizza. I'm not sure yet.",answer:"will",why:"WILL can express a spontaneous decision or uncertain opinion."}
+];
+let order=[], index=0, score=0, answered=false;
+const $ = id => document.getElementById(id);
+function shuffle(array){return [...array].sort(()=>Math.random()-.5)}
+function startGame(){
+  order=shuffle(questions); index=0; score=0;
+  $("score").textContent=score;
+  $("game-area").classList.remove("hidden"); $("result").classList.add("hidden");
+  renderQuestion();
+}
+function renderQuestion(){
+  answered=false;
+  const q=order[index];
+  $("question-count").textContent=`Question ${index+1} / ${order.length}`;
+  $("progress").style.width=`${index/order.length*100}%`;
+  $("question").textContent=q.text;
+  $("feedback").textContent="Choose an answer to see why it is correct.";
+  $("feedback").className="feedback";
+  $("next").disabled=true;
+  document.querySelectorAll(".answer").forEach(btn=>{
+    btn.disabled=false; btn.className="answer";
+  });
+  $("next").textContent=index===order.length-1?"See My Results →":"Next Question →";
+}
+function chooseAnswer(choice){
+  if(answered)return;
+  answered=true;
+  const q=order[index], correct=choice===q.answer;
+  if(correct){score++;$("score").textContent=score;}
+  document.querySelectorAll(".answer").forEach(btn=>{
+    btn.disabled=true;
+    if(btn.dataset.answer===q.answer)btn.classList.add("correct");
+    else if(btn.dataset.answer===choice)btn.classList.add("wrong");
+  });
+  $("feedback").textContent=(correct?"Correct! 🎉 ":"Not quite. 💡 ")+q.why;
+  $("feedback").className="feedback "+(correct?"good":"bad");
+  $("next").disabled=false;
+}
+function nextQuestion(){
+  if(!answered)return;
+  index++;
+  if(index<order.length){renderQuestion();return;}
+  $("game-area").classList.add("hidden");$("result").classList.remove("hidden");
+  $("progress").style.width="100%";
+  $("final-score").textContent=`${score}/${order.length}`;
+  $("result-message").textContent=score===10?"Perfect score! You are a Future Tense master!":score>=7?"Great job! You understand the main differences.":score>=5?"Good effort! Review the Quick Lesson and try again.":"Keep practicing! Read the Quick Lesson and give it another try.";
+}
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===tab));
+  document.querySelectorAll("main > section").forEach(s=>s.classList.toggle("hidden",s.id!==tab.dataset.page));
+}));
+document.querySelectorAll(".answer").forEach(btn=>btn.addEventListener("click",()=>chooseAnswer(btn.dataset.answer)));
+$("next").addEventListener("click",nextQuestion);
+$("restart").addEventListener("click",startGame);
+$("play-again").addEventListener("click",startGame);
+startGame();
+</script>
+</body>
+</html>
